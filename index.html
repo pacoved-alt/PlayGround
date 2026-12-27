@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>HIGH, LOW OR PAIR</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <div class="ambience"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">H<span>•</span>L<span>•</span>P</div>
+        <div><small>CASINO CLUB</small><h1>HIGH, LOW <em>OR</em> PAIR</h1></div>
+      </div>
+      <div class="bank">
+        <span>CRÉDITOS</span>
+        <strong><b>●</b> <output id="coins">1,000</output></strong>
+      </div>
+      <div class="streak">
+        <span>MEJOR RACHA</span>
+        <strong><i>♛</i> <output id="bestStreak">0</output></strong>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Configuración">⚙</button>
+    </header>
+
+    <section class="table">
+      <button class="deck-area" id="deckButton" aria-label="Baraja">
+        <span class="deck-shadow"></span>
+        <div class="card back deck-card"><div class="card-back-pattern"><b>HLP</b></div></div>
+        <div class="cards-left"><strong id="cardsLeft">52</strong><span>CARTAS</span></div>
+      </button>
+
+      <div class="card-stage">
+        <div class="reference-label">CARTA ACTUAL</div>
+        <div class="card-wrap" id="referenceWrap">
+          <div class="card front" id="referenceCard"></div>
+        </div>
+      </div>
+
+      <div class="center-status">
+        <div class="status-ring" id="statusRing"><span id="statusText">ELIGE TU MOVIMIENTO</span></div>
+        <div class="history" id="history"></div>
+      </div>
+
+      <div class="card-stage next-stage">
+        <div class="reference-label">SIGUIENTE CARTA</div>
+        <div class="card-wrap" id="nextWrap">
+          <div class="card back" id="nextCard"><div class="card-back-pattern"><b>HLP</b></div></div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <button id="statsBtn" class="stats-pill"><span>⌁</span> ESTADÍSTICAS</button>
+        <div class="mini-stat"><span>VICTORIAS</span><strong id="wins">0</strong></div>
+        <div class="mini-stat"><span>DERROTAS</span><strong id="losses">0</strong></div>
+        <div class="winrate"><span>TASA</span><strong id="winRate">0%</strong></div>
+      </aside>
+    </section>
+
+    <footer class="control-deck">
+      <div class="bet-panel">
+        <span>APUESTA</span>
+        <div class="bet-options" id="betOptions">
+          <button data-bet="10">10</button>
+          <button class="active" data-bet="50">50</button>
+          <button data-bet="100">100</button>
+          <button data-bet="500">500</button>
+        </div>
+      </div>
+
+      <div class="choice-row">
+        <button class="choice high" data-choice="HIGH">
+          <div class="choice-main"><span class="arrow">▲</span><strong>HIGH</strong></div>
+          <div class="choice-info"><span><b id="highProb">0%</b> PROB.</span><i></i><span><b id="highMult">1.0×</b></span></div>
+        </button>
+        <button class="choice pair" data-choice="PAIR">
+          <div class="choice-main"><span class="pair-icon">♥<b>♦</b></span><strong>PAIR</strong></div>
+          <div class="choice-info"><span><b id="pairProb">0%</b> PROB.</span><i></i><span><b id="pairMult">1.0×</b></span></div>
+        </button>
+        <button class="choice low" data-choice="LOW">
+          <div class="choice-main"><span class="arrow">▼</span><strong>LOW</strong></div>
+          <div class="choice-info"><span><b id="lowProb">0%</b> PROB.</span><i></i><span><b id="lowMult">1.0×</b></span></div>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal" id="settingsModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <h2>CONFIGURACIÓN</h2>
+      <label class="toggle-row"><span>🔊 Efectos de sonido</span><input id="soundToggle" type="checkbox" checked><b></b></label>
+      <label class="toggle-row"><span>♫ Música ambiente</span><input id="musicToggle" type="checkbox"><b></b></label>
+      <button class="modal-action" id="resetBtn">REINICIAR PARTIDA</button>
+    </div>
+  </div>
+
+  <div class="modal" id="statsModal" aria-hidden="true">
+    <div class="modal-card stats-card">
+      <button class="close" data-close>×</button>
+      <h2>ESTADÍSTICAS</h2>
+      <div class="stat-grid">
+        <div><span>PARTIDAS</span><strong id="sGames">0</strong></div>
+        <div><span>ACIERTOS</span><strong id="sWins">0</strong></div>
+        <div><span>ERRORES</span><strong id="sLosses">0</strong></div>
+        <div><span>VICTORIAS %</span><strong id="sRate">0%</strong></div>
+        <div><span>MEJOR RACHA</span><strong id="sStreak">0</strong></div>
+        <div><span>CRÉDITOS</span><strong id="sCoins">1,000</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
